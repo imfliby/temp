@@ -1,20 +1,23 @@
-name: Build APK
+name: Build APKs
 
 on:
   push:
     branches: ["**"]
-    paths: ["todo-app/**", ".github/workflows/build-apk.yml"]
+    paths: ["todo-app/**", "webview-browser/**", ".github/workflows/build-apk.yml"]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [todo-app, webview-browser]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -23,11 +26,11 @@ jobs:
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
-          cd todo-app
+          cd ${{ matrix.app }}
           ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug-apk
-          path: todo-app/app/build/outputs/apk/debug/app-debug.apk
+          name: apk-${{ matrix.app }}
+          path: ${{ matrix.app }}/app/build/outputs/apk/debug/app-debug.apk

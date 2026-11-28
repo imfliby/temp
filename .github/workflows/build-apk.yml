@@ -19,14 +19,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Build debug APK
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
           cd todo-app
-          echo "sdk.dir=$ANDROID_HOME" > local.properties
-          chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK

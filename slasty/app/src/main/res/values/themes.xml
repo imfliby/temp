@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Slasty" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/slasty_background</item>
+        <item name="android:statusBarColor">@color/slasty_background</item>
+        <item name="android:navigationBarColor">@color/slasty_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.Slasty.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/slasty_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.Slasty</item>
+    </style>
+</resources>

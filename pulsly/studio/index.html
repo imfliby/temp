@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulsly Studio (PC)</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234ade80'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>S</text></svg>">
+</head>
+<body>
+
+<div id="pc-block" class="overlay hidden">
+  <div class="block-card">
+    <div class="big">🖥️</div>
+    <h1>Pulsly Studio est réservé au PC</h1>
+    <p>La création de mondes et d'items UGC nécessite un clavier et une souris.<br>Ouvre cette page depuis un ordinateur (Windows, Mac ou Linux).</p>
+    <p class="muted">Le jeu, lui, reste jouable partout : <a href="/" id="link-game">ouvrir Pulsly</a></p>
+  </div>
+</div>
+
+<div id="studio-login" class="overlay hidden">
+  <div class="auth-card">
+    <div class="logo">PULSLY <span class="studio">STUDIO</span></div>
+    <label>Pseudo</label>
+    <input id="lg-user" maxlength="20" autocomplete="off">
+    <label>Mot de passe</label>
+    <input id="lg-pass" type="password">
+    <div id="lg-error" class="error"></div>
+    <button id="lg-submit" class="btn primary big">Connexion</button>
+  </div>
+</div>
+
+<div id="studio-app" class="hidden">
+  <div id="toolbar">
+    <div class="logo tiny">PULSLY <span class="studio">STUDIO</span></div>
+    <select id="world-select"></select>
+    <button id="btn-new-world" class="btn">+ Nouveau monde</button>
+    <div class="sep"></div>
+    <button id="tool-place" class="tool active" title="Placer des blocs (B)">🧱 Placer</button>
+    <button id="tool-delete" class="tool" title="Supprimer des blocs (X)">🗑️ Supprimer</button>
+    <button id="tool-spawn" class="tool" title="Placer le spawn (S)">🚩 Spawn</button>
+    <div class="sep"></div>
+    <label>Taille</label>
+    <select id="block-size">
+      <option value="1">1×1×1</option>
+      <option value="2">2×2×2</option>
+      <option value="4">4×4×4</option>
+      <option value="8">8×8×8</option>
+    </select>
+    <div id="palette"></div>
+    <div class="spacer"></div>
+    <span id="save-status" class="muted"></span>
+    <button id="btn-play" class="btn" title="Tester dans le jeu">▶ Tester</button>
+    <button id="btn-save" class="btn primary">💾 Enregistrer</button>
+    <button id="btn-ugc" class="btn">✨ UGC</button>
+  </div>
+  <canvas id="editor-canvas"></canvas>
+  <div id="hint">Clic gauche : action de l'outil • Clic droit maintenu : pivoter la caméra • Molette : zoom • Maj+clic droit : déplacer la vue</div>
+</div>
+
+<div id="ugc-modal" class="overlay hidden">
+  <div class="auth-card">
+    <h2 style="text-align:center">Créer un item UGC</h2>
+    <label>Nom</label>
+    <input id="ugc-name" maxlength="40" placeholder="Ex : Casquette néon">
+    <label>Type</label>
+    <select id="ugc-type"><option value="hat">Chapeau</option><option value="shirt">Haut</option><option value="pants">Pantalon</option></select>
+    <label>Forme</label>
+    <select id="ugc-shape"><option value="box">Cube</option><option value="cylinder">Cylindre</option><option value="cone">Cône</option><option value="sphere">Sphère</option></select>
+    <label>Couleur</label>
+    <input type="color" id="ugc-color" value="#e74c3c">
+    <label>Prix (Puls)</label>
+    <input type="number" id="ugc-price" value="10" min="0" max="10000">
+    <div id="ugc-error" class="error"></div>
+    <div style="display:flex;gap:8px">
+      <button id="ugc-cancel" class="btn" style="flex:1">Annuler</button>
+      <button id="ugc-submit" class="btn primary" style="flex:1">Publier</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/three.min.js"></script>
+<script src="/client/js/net.js"></script>
+<script src="js/studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pulsly</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%237b5cff'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>P</text></svg>">
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="screen-auth" class="screen active">
+  <div class="auth-card">
+    <div class="logo">PULSLY</div>
+    <div class="tagline">Joue. Crée. Partage.</div>
+    <label>Adresse du serveur</label>
+    <input id="server-url" type="text" placeholder="http://IP-du-serveur:3000" autocomplete="off">
+    <div class="tabs">
+      <button id="tab-login" class="tab active">Connexion</button>
+      <button id="tab-register" class="tab">Créer un compte</button>
+    </div>
+    <label>Pseudo</label>
+    <input id="auth-username" maxlength="20" placeholder="Ton pseudo" autocomplete="off">
+    <label>Mot de passe</label>
+    <input id="auth-password" type="password" maxlength="64" placeholder="••••••">
+    <div id="auth-error" class="error"></div>
+    <button id="auth-submit" class="btn primary big">C'est parti !</button>
+  </div>
+</div>
+
+<!-- MENU -->
+<div id="screen-menu" class="screen">
+  <div class="topbar">
+    <div class="logo small">PULSLY</div>
+    <div class="spacer"></div>
+    <div id="menu-coins" class="coins">◎ 0 Puls</div>
+    <div id="menu-username" class="username"></div>
+    <button id="btn-logout" class="btn ghost">Quitter</button>
+  </div>
+  <div class="menu-grid">
+    <button class="menu-card" id="btn-play"><span class="ic">🎮</span><b>Jouer</b><small>Rejoins un monde en ligne</small></button>
+    <button class="menu-card" id="btn-avatar"><span class="ic">🧑</span><b>Mon avatar</b><small>Personnalise ton personnage</small></button>
+    <button class="menu-card" id="btn-catalog"><span class="ic">🛍️</span><b>Catalogue UGC</b><small>Achète des items créés par la communauté</small></button>
+    <button class="menu-card" id="btn-ugc"><span class="ic">✨</span><b>Créer un item</b><small>Publie ta propre création UGC</small></button>
+    <button class="menu-card" id="btn-studio"><span class="ic">🏗️</span><b>Studio</b><small>Crée tes mondes (PC uniquement)</small></button>
+  </div>
+</div>
+
+<!-- WORLDS -->
+<div id="screen-worlds" class="screen">
+  <div class="topbar"><button class="btn ghost back" data-back="screen-menu">← Retour</button><div class="spacer"></div></div>
+  <h2>Choisis un monde</h2>
+  <div id="worlds-list" class="list"></div>
+</div>
+
+<!-- AVATAR -->
+<div id="screen-avatar" class="screen">
+  <div class="topbar"><button class="btn ghost back" data-back="screen-menu">← Retour</button><div class="spacer"></div></div>
+  <div class="split">
+    <canvas id="avatar-preview" width="360" height="420"></canvas>
+    <div class="panel">
+      <h2>Mon avatar</h2>
+      <div class="row"><span>Peau</span><input type="color" id="av-skin" value="#f5c542"></div>
+      <div class="row"><span>Haut</span><input type="color" id="av-shirt" value="#3498db"></div>
+      <div class="row"><span>Pantalon</span><input type="color" id="av-pants" value="#2c3e50"></div>
+      <div class="row"><span>Couleur chapeau</span><input type="color" id="av-hatcolor" value="#e74c3c"></div>
+      <h3>Mes items (chapeaux)</h3>
+      <div id="avatar-items" class="list small"></div>
+      <button id="av-save" class="btn primary">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- CATALOG -->
+<div id="screen-catalog" class="screen">
+  <div class="topbar"><button class="btn ghost back" data-back="screen-menu">← Retour</button><div class="spacer"></div></div>
+  <h2>Catalogue UGC</h2>
+  <div id="catalog-list" class="list"></div>
+</div>
+
+<!-- UGC CREATOR -->
+<div id="screen-ugc" class="screen">
+  <div class="topbar"><button class="btn ghost back" data-back="screen-menu">← Retour</button><div class="spacer"></div></div>
+  <div class="panel narrow">
+    <h2>Créer un item UGC</h2>
+    <label>Nom de l'item</label>
+    <input id="ugc-name" maxlength="40" placeholder="Ex : Casquette néon">
+    <label>Type</label>
+    <select id="ugc-type"><option value="hat">Chapeau</option><option value="shirt">Haut</option><option value="pants">Pantalon</option></select>
+    <label>Forme</label>
+    <select id="ugc-shape"><option value="box">Cube</option><option value="cylinder">Cylindre</option><option value="cone">Cône</option><option value="sphere">Sphère</option></select>
+    <label>Couleur</label>
+    <input type="color" id="ugc-color" value="#e74c3c">
+    <label>Prix (Puls)</label>
+    <input type="number" id="ugc-price" value="10" min="0" max="10000">
+    <div id="ugc-error" class="error"></div>
+    <button id="ugc-submit" class="btn primary">Publier</button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="screen-game" class="screen">
+  <canvas id="game-canvas"></canvas>
+  <div id="hud-top" class="hud-top">
+    <button id="btn-leave" class="btn ghost">← Quitter le monde</button>
+    <div id="hud-players" class="badge">👥 1</div>
+  </div>
+  <div id="chat" class="chat">
+    <div id="chat-log" class="chat-log"></div>
+    <input id="chat-input" maxlength="200" placeholder="Tape ton message puis Entrée..." autocomplete="off">
+  </div>
+  <div id="touch-controls" class="touch-controls hidden">
+    <div id="joystick" class="joystick"><div id="joystick-knob" class="joystick-knob"></div></div>
+    <button id="btn-jump" class="jump-btn">⤒</button>
+  </div>
+  <div id="game-loading" class="game-loading">Connexion au monde...</div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/three.min.js"></script>
+<script src="js/net.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

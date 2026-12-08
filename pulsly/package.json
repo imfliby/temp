@@ -1,0 +1,45 @@
+{
+  "name": "pulsly",
+  "version": "0.1.0",
+  "description": "Pulsly — plateforme de jeu communautaire (multi, studio PC, avatars, UGC) pour Windows et Android",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "desktop": "electron .",
+    "dist:win": "electron-builder --win --x64"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.pulsly.app",
+    "productName": "Pulsly",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**",
+      "server/index.js",
+      "server/db.js",
+      "server/util.js",
+      "server/package.json",
+      "node_modules/**",
+      "client/**",
+      "studio/**"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

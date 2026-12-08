@@ -2,7 +2,12 @@ package com.tskmh.browser
 
 import android.app.Activity
 import android.content.SharedPreferences
+import android.os.Build
+import android.view.View
 import android.view.ViewGroup
+import android.view.WindowInsets
+import android.view.WindowInsetsController
+import android.view.WindowManager
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -143,6 +148,8 @@ fun BrowserScreen(prefs: SharedPreferences) {
     var currentTabId by remember { mutableStateOf("") }
     var urlField by remember { mutableStateOf("") }
     var progress by remember { mutableFloatStateOf(1f) }
+    var fullscreenView by remember { mutableStateOf<View?>(null) }
+    var fullscreenCallback by remember { mutableStateOf<WebChromeClient.CustomViewCallback?>(null) }
     var showTabs by remember { mutableStateOf(false) }
     var showBookmarks by remember { mutableStateOf(false) }
     var showHistory by remember { mutableStateOf(false) }
@@ -178,6 +185,12 @@ fun BrowserScreen(prefs: SharedPreferences) {
             currentTabId = tabs.lastOrNull()?.id ?: ""
             if (currentTabId.isEmpty() && tabs.isEmpty()) newTab()
         }
+    }
+
+    fun exitFullscreen() {
+        fullscreenCallback?.onCustomViewHidden()
+        fullscreenView = null
+        fullscreenCallback = null
     }
 
     fun navigate(input: String) {
@@ -223,6 +236,10 @@ fun BrowserScreen(prefs: SharedPreferences) {
     }
 
     BackHandler {
+        if (fullscreenView != null) {
+            exitFullscreen()
+            return@BackHandler
+        }
         val wv = webViews[currentTabId]
         if (wv != null && wv.canGoBack()) {
             wv.goBack()
@@ -230,6 +247,34 @@ fun BrowserScreen(prefs: SharedPreferences) {
             closeTab(currentTabId)
         } else {
             (context as? Activity)?.finish()
+        }
+    }
+
+    LaunchedEffect(fullscreenView) {
+        val window = (context as? Activity)?.window ?: return@LaunchedEffect
+        if (fullscreenView != null) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            if (Build.VERSION.SDK_INT >= 30) {
+                window.insetsController?.let { controller ->
+                    controller.systemBarsBehavior =
+                        WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                    controller.hide(WindowInsets.Type.systemBars())
+                }
+            } else {
+                @Suppress("DEPRECATION")
+                window.decorView.systemUiVisibility =
+                    View.SYSTEM_UI_FLAG_FULLSCREEN or
+                    View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                    View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            }
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            if (Build.VERSION.SDK_INT >= 30) {
+                window.insetsController?.show(WindowInsets.Type.systemBars())
+            } else {
+                @Suppress("DEPRECATION")
+                window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE
+            }
         }
     }
 
@@ -423,6 +468,23 @@ fun BrowserScreen(prefs: SharedPreferences) {
                                         ) {
                                             progress = newProgress / 100f
                                         }
+
+                                        override fun onShowCustomView(
+                                            view: View,
+                                            callback: CustomViewCallback
+                                        ) {
+                                            if (fullscreenView != null) {
+                                                callback.onCustomViewHidden()
+                                                return
+                                            }
+                                            fullscreenCallback = callback
+                                            fullscreenView = view
+                                        }
+
+                                        override fun onHideCustomView() {
+                                            fullscreenCallback = null
+                                            fullscreenView = null
+                                        }
                                     }
                                     loadUrl(activeTab.url)
                                     webViews[activeTab.id] = this
@@ -430,6 +492,23 @@ fun BrowserScreen(prefs: SharedPreferences) {
                             }
                         )
                     }
+                }
+            }
+        }
+    }
+
+    if (fullscreenView != null) {
+        key(fullscreenView) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+            ) {
+                fullscreenView?.let { fv ->
+                    AndroidView(
+                        factory = { fv },
+                        modifier = Modifier.fillMaxSize()
+                    )
                 }
             }
         }

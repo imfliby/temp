@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitro Ball — Foot de voitures</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="menu" class="overlay">
+    <h1>NITRO BALL</h1>
+    <p class="tagline">Foot de voitures 2D — boost, flips et frappes chirurgicales</p>
+    <div class="btn-row">
+      <button id="btn1p">1 JOUEUR · vs IA</button>
+      <button id="btn2p">2 JOUEURS · local</button>
+    </div>
+    <div id="diffRow">
+      <span>Difficulté :</span>
+      <button class="diff" data-d="0">Facile</button>
+      <button class="diff sel" data-d="1">Normal</button>
+      <button class="diff" data-d="2">Difficile</button>
+    </div>
+    <div class="controls">
+      <div><b>Joueur 1</b> — A / D : rouler · tourner en l'air &nbsp;|&nbsp; W : saut / double saut &nbsp;|&nbsp; Maj gauche : boost</div>
+      <div><b>Joueur 2</b> — ← / → : rouler · tourner en l'air &nbsp;|&nbsp; ↑ : saut / double saut &nbsp;|&nbsp; ↓ : boost</div>
+      <div class="hint">En l'air, le saut déclenche un flip : frappe plus puissante · P ou Échap : pause · M : son</div>
+    </div>
+    <p class="legal">Jeu original, sans lien avec Rocket League®, Psyonix ni Epic Games.</p>
+  </div>
+
+  <div id="pauseOv" class="overlay hidden">
+    <h2>PAUSE</h2>
+    <button id="btnResume">Reprendre</button>
+    <button id="btnQuit">Menu principal</button>
+  </div>
+
+  <div id="overOv" class="overlay hidden">
+    <h2 id="winnerTxt"></h2>
+    <p id="finalScore"></p>
+    <button id="btnRematch">Revanche</button>
+    <button id="btnMenu2">Menu principal</button>
+  </div>
+
+  <button id="btnMute" title="Son (M)">🔊</button>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

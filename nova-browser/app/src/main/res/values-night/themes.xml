@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Nova" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#B9A8FF</item>
+        <item name="colorOnPrimary">#2C1D6E</item>
+        <item name="colorPrimaryContainer">#3D2C8D</item>
+        <item name="colorOnPrimaryContainer">#E6DFFF</item>
+        <item name="colorSecondary">@color/accent_teal</item>
+        <item name="android:colorBackground">@color/surface_dark</item>
+        <item name="colorSurface">#211D33</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

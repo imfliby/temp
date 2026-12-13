@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nova Browser</string>
+    <string name="search_or_type_url">Rechercher ou saisir une URL</string>
+    <string name="back">Retour</string>
+    <string name="forward">Avancer</string>
+    <string name="refresh">Actualiser</string>
+    <string name="home">Accueil</string>
+    <string name="tabs">Onglets</string>
+    <string name="menu">Menu</string>
+    <string name="bookmarks">Favoris</string>
+    <string name="history">Historique</string>
+    <string name="downloads">Téléchargements</string>
+    <string name="settings">Paramètres</string>
+    <string name="incognito">Onglet privé</string>
+    <string name="desktop_mode">Version ordinateur</string>
+    <string name="find_in_page">Rechercher dans la page</string>
+    <string name="share">Partager</string>
+    <string name="copy_link">Copier le lien</string>
+    <string name="new_tab">Nouvel onglet</string>
+    <string name="close_tab">Fermer l\'onglet</string>
+    <string name="add_bookmark">Ajouter aux favoris</string>
+    <string name="remove_bookmark">Retirer des favoris</string>
+    <string name="block_ads">Bloqueur de pubs</string>
+    <string name="open_in_new_tab">Ouvrir dans un nouvel onglet</string>
+    <string name="empty_bookmarks">Aucun favori pour le moment</string>
+    <string name="empty_history">Aucun historique</string>
+    <string name="empty_downloads">Aucun téléchargement</string>
+    <string name="search_history">Rechercher dans l\'historique…</string>
+    <string name="clear_all">Tout effacer</string>
+    <string name="cancel">Annuler</string>
+    <string name="ok">OK</string>
+    <string name="download_started">Téléchargement lancé</string>
+    <string name="copied">Lien copié</string>
+    <string name="bookmark_added">Ajouté aux favoris</string>
+    <string name="bookmark_removed">Retiré des favoris</string>
+    <string name="delete">Supprimer</string>
+    <string name="open_external">Ouvrir dans une autre application</string>
+</resources>

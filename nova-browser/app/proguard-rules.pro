@@ -1,0 +1,1 @@
+-keepclassmembers class com.nova.browser.HomeBridge { @android.webkit.JavascriptInterface <methods>; }

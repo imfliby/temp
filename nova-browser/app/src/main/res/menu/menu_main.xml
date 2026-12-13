@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_new_tab" android:title="@string/new_tab" app:showAsAction="never" />
+    <item android:id="@+id/action_incognito" android:title="@string/incognito" app:showAsAction="never" />
+    <item android:id="@+id/action_bookmark" android:title="@string/add_bookmark" app:showAsAction="never" />
+    <item android:id="@+id/action_find" android:title="@string/find_in_page" app:showAsAction="never" />
+    <item android:id="@+id/action_desktop" android:title="@string/desktop_mode" app:showAsAction="never" />
+    <item android:id="@+id/action_share" android:title="@string/share" app:showAsAction="never" />
+    <item android:id="@+id/action_copy" android:title="@string/copy_link" app:showAsAction="never" />
+    <item android:id="@+id/action_open_ext" android:title="Ouvrir dans le navigateur système" app:showAsAction="never" />
+    <item android:id="@+id/action_bookmarks" android:title="@string/bookmarks" app:showAsAction="never" />
+    <item android:id="@+id/action_history" android:title="@string/history" app:showAsAction="never" />
+    <item android:id="@+id/action_downloads" android:title="@string/downloads" app:showAsAction="never" />
+    <item android:id="@+id/action_settings" android:title="@string/settings" app:showAsAction="never" />
+</menu>

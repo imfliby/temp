@@ -448,7 +448,7 @@ class MainActivity : AppCompatActivity() {
             if (bookmarked) R.string.remove_bookmark else R.string.add_bookmark
         )
         popup.menu.findItem(R.id.action_desktop).setTitle(
-            if (tab?.desktop == true) "Version mobile" else R.string.desktop_mode
+            if (tab?.desktop == true) R.string.mobile_mode else R.string.desktop_mode
         )
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
@@ -498,9 +498,9 @@ class MainActivity : AppCompatActivity() {
                     tab?.url?.takeIf { it.isNotEmpty() && !it.startsWith("file:") }?.let { openExternal(it) }
                     true
                 }
-                R.id.action_bookmarks -> openLibrary(0)
-                R.id.action_history -> openLibrary(1)
-                R.id.action_downloads -> openLibrary(2)
+                R.id.action_bookmarks -> { openLibrary(0); true }
+                R.id.action_history -> { openLibrary(1); true }
+                R.id.action_downloads -> { openLibrary(2); true }
                 R.id.action_settings -> {
                     settingsLauncher.launch(Intent(this, SettingsActivity::class.java))
                     true

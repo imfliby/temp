@@ -36,4 +36,9 @@
     <string name="bookmark_removed">Retiré des favoris</string>
     <string name="delete">Supprimer</string>
     <string name="open_external">Ouvrir dans une autre application</string>
+    <string name="download_done">Terminé</string>
+    <string name="download_running">En cours</string>
+    <string name="download_pending">En attente</string>
+    <string name="download_paused">En pause</string>
+    <string name="mobile_mode">Version mobile</string>
 </resources>

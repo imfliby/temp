@@ -1,0 +1,45 @@
+/* Discord Fast — allègement du rendu via CSS */
+
+/* Coupe toutes les animations et transitions de l'interface */
+*,
+*::before,
+*::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* Avatars et bannières animés -> version statique (première frame) */
+[src*=".gif"],
+[srcset*=".gif"],
+[style*=".gif"],
+img[class*="avatar"],
+img[class*="banner"] {
+  animation: none !important;
+}
+
+/* Émojis animés figés */
+img[src*="emoji"] {
+  animation: none !important;
+}
+
+/* Arrière-plans animés / décoratifs des serveurs */
+div[class*="animatedContainer"],
+div[class*="banner"] img[src*=".gif"] {
+  display: none !important;
+}
+
+/* Effets de décoration de profil et de serveur (effects) */
+[class*="profileEffects"],
+[class*="avatarDecoration"] svg {
+  animation: none !important;
+}
+
+/* Habillage inutile : ombres portées lourdes et flous (backdrop-filter coûte cher en GPU) */
+[class*="backdrop"],
+[class*="layerContainer"] [class*="backdrop"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

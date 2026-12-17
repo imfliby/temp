@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Discord Fast",
+  "version": "1.0.0",
+  "description": "Rend Discord Web plus rapide : désactive les animations, avatars/bannières animés, GIFs et vidéos en fond, et allège le rendu.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://discord.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://discord.com/*", "https://ptb.discord.com/*", "https://canary.discord.com/*"],
+      "js": ["perf.js"],
+      "css": ["perf.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
